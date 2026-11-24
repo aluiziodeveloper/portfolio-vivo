@@ -66,7 +66,13 @@ Cada push na `main` publica a versão nova, pelo workflow `.github/workflows/pag
 
 ## Visualização local
 
-Como o projeto é composto por arquivos HTML e CSS estáticos, abra `site/index.html` diretamente no navegador.
+A lista de projetos vem de `site/data/projects.json`, e o navegador não carrega esse arquivo quando a página é aberta direto do disco. Sirva a pasta `site` com um servidor local:
+
+```bash
+python3 -m http.server --directory site
+```
+
+E abra `http://localhost:8000` no navegador.
 
 ## Histórico
 

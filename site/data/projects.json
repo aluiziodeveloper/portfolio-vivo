@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Portfólio Vivo",
+    "description": "Este site, versionado com Git desde o primeiro commit e guardado no GitHub.",
+    "url": "https://github.com/aluiziodeveloper/portfolio-vivo"
+  },
+  {
+    "name": "Laboratório de Git",
+    "description": "Missões para praticar Git sem medo.",
+    "url": "https://github.com/aluiziodeveloper/laboratorio-git"
+  },
+  {
+    "name": "Organizador de tarefas",
+    "description": "Uma lista de tarefas no terminal, ainda em andamento e sem repositório público."
+  }
+]

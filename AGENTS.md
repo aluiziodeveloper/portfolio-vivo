@@ -16,7 +16,7 @@ O Portfólio Vivo da Lia Moraes: um site estático, em HTML e CSS, sem build e s
 
 ## Como conferir uma mudança
 
-- Abra `site/index.html` no navegador e confira os temas claro e escuro.
+- Sirva a pasta `site` com `python3 -m http.server --directory site` e abra `http://localhost:8000` no navegador: aberto pelo arquivo, o `fetch` do JSON falha. Confira os temas claro e escuro.
 - Use só caminhos relativos no HTML, como `css/style.css`: o site fica em `/portfolio-vivo/`.
 - Rode `npm run format` e `npm run lint` no Dev Container: o lint tem de passar sem avisos.
 - Ainda não há testes.
