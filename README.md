@@ -74,6 +74,15 @@ python3 -m http.server --directory site
 
 E abra `http://localhost:8000` no navegador.
 
+## Mensagem de commit sugerida (opcional)
+
+O hook `.githooks/prepare-commit-msg` sugere a mensagem de commit com um modelo que roda na sua máquina, pelo [Ollama](https://ollama.com). O diff não sai do computador.
+
+1. Instale o Ollama e baixe o modelo: `ollama pull qwen3:1.7b`.
+2. Ligue o hook neste clone: `git config core.hooksPath .githooks`.
+
+Num `git commit` sem `-m`, o editor abre com a sugestão na primeira linha. Revise antes de salvar: o modelo só vê o começo do diff. Sem o Ollama no ar, o commit segue sem sugestão. Para desligar o hook: `git config --unset core.hooksPath`.
+
 ## Histórico
 
 O repositório mantém o histórico de commits no GitHub. Consulte o [histórico de commits](https://github.com/aluiziodeveloper/portfolio-vivo/commits/main) para acompanhar as mudanças realizadas no portfólio.

@@ -1,0 +1,62 @@
+#!/usr/bin/env node
+// Sugere a mensagem de commit com um modelo local (Ollama).
+// Só age num "git commit" sem -m; se o Ollama não responder, o commit segue normal.
+import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+
+const [messageFile, source] = process.argv.slice(2);
+if (source) process.exit(0); // -m, -F, merge, squash, amend: a mensagem já existe
+
+const host = process.env.OLLAMA_HOST ?? "http://localhost:11434";
+const model = process.env.COMMIT_MODEL ?? "qwen3:1.7b";
+const maxDiff = Number(process.env.COMMIT_MAX_DIFF ?? 1200); // o prompt é a parte lenta na CPU
+
+const git = (...args) => execFileSync("git", args, { encoding: "utf8" });
+const fullDiff = git("diff", "--cached", "--no-color");
+if (!fullDiff.trim()) process.exit(0);
+const stat = git("diff", "--cached", "--stat");
+const diff = `${stat}\n${fullDiff.slice(0, maxDiff)}`;
+
+const system =
+  "You write git commit messages. Reply with exactly one Conventional Commits subject line: type(optional scope): summary. Types: feat, fix, docs, style, refactor, test, chore, ci. Imperative mood, lowercase, at most 72 characters. No code, no quotes, no explanation.";
+const user = `Staged diff:\n\n\`\`\`diff\n${diff}\n\`\`\`\n\nCommit subject line:`;
+const conventional = /^(feat|fix|docs|style|refactor|test|chore|ci|build|perf)(\([\w./-]+\))?!?: .{3,72}$/;
+
+try {
+  const started = Date.now();
+  const response = await fetch(`${host}/api/chat`, {
+    method: "POST",
+    body: JSON.stringify({
+      model,
+      stream: false,
+      think: false,
+      options: { temperature: 0.2, num_predict: 40 },
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ],
+    }),
+    signal: AbortSignal.timeout(Number(process.env.COMMIT_TIMEOUT_MS ?? 20000)),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const result = await response.json();
+  const subject = result.message.content
+    .trim()
+    .split("\n")[0]
+    .replace(/^["'`]+|["'`]+$/g, "");
+  const seconds = ((Date.now() - started) / 1000).toFixed(1);
+  if (process.env.COMMIT_DEBUG) {
+    const s = (ns) => (ns / 1e9).toFixed(1);
+    console.error(
+      `debug load=${s(result.load_duration)}s prompt=${result.prompt_eval_count}tok/${s(result.prompt_eval_duration)}s gen=${result.eval_count}tok/${s(result.eval_duration)}s raw=${JSON.stringify(result.message.content.slice(0, 90))}`,
+    );
+  }
+  if (!conventional.test(subject)) throw new Error(`resposta fora do padrão: ${subject.slice(0, 60)}`);
+  const original = readFileSync(messageFile, "utf8");
+  writeFileSync(
+    messageFile,
+    `${subject}\n\n# Sugestão do ${model} em ${seconds} s. Revise antes de salvar.\n${original}`,
+  );
+} catch (error) {
+  console.error(`prepare-commit-msg: sem sugestão (${error.message})`);
+}
