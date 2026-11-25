@@ -41,6 +41,37 @@ footer ul,
   list-style: none;
 }
 
+.filtros-linguagem {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.filtros-linguagem legend {
+  margin-bottom: 0.5rem;
+}
+
+#filtros-linguagem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#filtros-linguagem button {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+#filtros-linguagem button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+
 #habilidades ul {
   display: flex;
   flex-wrap: wrap;

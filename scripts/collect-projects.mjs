@@ -5,10 +5,11 @@ import { pathToFileURL } from "node:url";
 export function toProjects(repos) {
   return repos
     .filter((repo) => !repo.fork && repo.topics?.includes("portfolio-vivo"))
-    .map(({ name, description, html_url }) => ({
+    .map(({ name, description, html_url, language }) => ({
       name,
       description: description ?? "",
       url: html_url,
+      language: language ?? "",
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }

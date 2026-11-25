@@ -25,12 +25,14 @@ test("toProjects filters forks and repositories without the topic and sorts by n
         description:
           "Laboratório de missões do curso Git e GitHub na Era da IA: cenários de Git com verificador automático",
         url: "https://github.com/aluiziodeveloper/laboratorio-git",
+        language: "Shell",
       },
       {
         name: "portfolio-vivo",
         description:
           "Portfólio Vivo: solução de referência do curso Git e GitHub na Era da IA, uma tag por aula",
         url: "https://github.com/aluiziodeveloper/portfolio-vivo",
+        language: "HTML",
       },
     ],
   );
@@ -52,6 +54,7 @@ test("toProjects uses an empty description when the repository has none", () => 
         name: "sem-descricao",
         description: "",
         url: "https://example.com/sem-descricao",
+        language: "",
       },
     ],
   );

@@ -3,6 +3,7 @@
     "description": null,
     "fork": false,
     "html_url": "https://github.com/aluiziodeveloper/gitcollection",
+    "language": "TypeScript",
     "name": "gitcollection",
     "topics": []
   },
@@ -10,6 +11,7 @@
     "description": "Laboratório de missões do curso Git e GitHub na Era da IA: cenários de Git com verificador automático",
     "fork": false,
     "html_url": "https://github.com/aluiziodeveloper/laboratorio-git",
+    "language": "Shell",
     "name": "laboratorio-git",
     "topics": ["portfolio-vivo"]
   },
@@ -17,6 +19,7 @@
     "description": "Portfólio Vivo: solução de referência do curso Git e GitHub na Era da IA, uma tag por aula",
     "fork": false,
     "html_url": "https://github.com/aluiziodeveloper/portfolio-vivo",
+    "language": "HTML",
     "name": "portfolio-vivo",
     "topics": ["portfolio-vivo"]
   }

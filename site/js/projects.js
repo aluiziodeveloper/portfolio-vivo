@@ -6,6 +6,28 @@ function escapeHtml(text) {
     .replace(/"/g, "&quot;");
 }
 
+function getLanguages(projects) {
+  return [
+    ...new Set(projects.map((project) => project.language).filter(Boolean)),
+  ].sort((a, b) => a.localeCompare(b));
+}
+
+function filterProjects(projects, language) {
+  return language
+    ? projects.filter((project) => project.language === language)
+    : projects;
+}
+
+function renderLanguageFilters(projects) {
+  return [
+    `<button type="button" data-language="" aria-pressed="true">Todas</button>`,
+    ...getLanguages(projects).map(
+      (language) =>
+        `<button type="button" data-language="${escapeHtml(language)}" aria-pressed="false">${escapeHtml(language)}</button>`,
+    ),
+  ].join("\n");
+}
+
 function renderProjects(projects) {
   return projects
     .map((project) => {
@@ -23,10 +45,16 @@ function renderProjects(projects) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { renderProjects };
+  module.exports = {
+    filterProjects,
+    getLanguages,
+    renderLanguageFilters,
+    renderProjects,
+  };
 }
 
 if (typeof document !== "undefined") {
+  const languageFilters = document.getElementById("filtros-linguagem");
   const projectsList = document.getElementById("lista-projetos");
 
   fetch("data/projects.json")
@@ -38,7 +66,25 @@ if (typeof document !== "undefined") {
       return response.json();
     })
     .then((projects) => {
+      languageFilters.innerHTML = renderLanguageFilters(projects);
       projectsList.innerHTML = renderProjects(projects);
+      languageFilters.addEventListener("click", (event) => {
+        const selectedButton = event.target.closest("button[data-language]");
+        if (!selectedButton) {
+          return;
+        }
+
+        for (const button of languageFilters.querySelectorAll("button")) {
+          button.setAttribute(
+            "aria-pressed",
+            String(button === selectedButton),
+          );
+        }
+
+        projectsList.innerHTML = renderProjects(
+          filterProjects(projects, selectedButton.dataset.language),
+        );
+      });
     })
     .catch((error) => {
       console.error("Não foi possível carregar a lista de projetos.", error);
