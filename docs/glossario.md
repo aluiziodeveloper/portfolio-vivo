@@ -113,3 +113,26 @@ Os termos do projeto, na ordem em que aparecem no curso. Cada módulo acrescenta
 | Release | Uma tag com uma página no GitHub: o título, as notas e os arquivos da versão. |
 | Notas geradas | As notas que o GitHub monta para uma release, com os pull requests juntados desde a versão anterior. |
 | `git describe` | Mostra a tag mais próxima da `HEAD` e quantos commits a `HEAD` tem depois dela. |
+
+## A IA no fluxo de trabalho
+
+| Termo | O que é |
+|---|---|
+| Agente de código | Uma IA que recebe um objetivo, planeja, usa ferramentas para ler, editar e rodar comandos, confere o resultado e ajusta o caminho. |
+| Janela de contexto | Tudo o que o modelo vê num pedido: instruções, mensagem, histórico, arquivos e saídas. Tem tamanho máximo; perto dele, o começo vira resumo. |
+| Injeção de prompt | Instruções escondidas num arquivo, numa saída ou numa página, que tentam desviar o agente. |
+| `AGENTS.md` | Um formato aberto de instruções para agentes de código, na raiz do repositório. |
+| `.github/copilot-instructions.md` | As instruções do repositório para o Copilot: o que ele deve saber sempre sobre este projeto. |
+| Dev Container | O ambiente de desenvolvimento descrito em `.devcontainer/devcontainer.json`: o mesmo para você, para o Codespaces e para o agente. |
+| Codespaces | O Dev Container rodando na nuvem do GitHub, aberto no navegador ou no VS Code. |
+| Modo Agent | O agente dentro do VS Code: edita arquivos e roda comandos, com a sua confirmação. |
+| Lint | A verificação que aponta problemas no código sem rodá-lo. Aqui, o Biome, com `npm run lint`. |
+| Fixture | Um dado de teste guardado num arquivo. Aqui, uma resposta real da API do GitHub. |
+| `copilot -p` | O Copilot CLI sem conversa: um pedido só, com as permissões dadas por `--allow-tool` e `--deny-tool`. |
+| Hook | Um script que o Git roda num momento do fluxo, como o `prepare-commit-msg`, antes de abrir a mensagem do commit. Liga com `git config core.hooksPath .githooks`. |
+| Modelo local | Um modelo de linguagem que roda na sua máquina, como pelo Ollama: o código não sai do computador. |
+| Worktree | Mais uma pasta ligada ao mesmo repositório, com a sua branch. O `git worktree add` cria, e o `git worktree remove` apaga. |
+| `git bisect` | A busca do commit que quebrou: divide o histórico ao meio entre um commit bom e um ruim, até achar o primeiro ruim. |
+| Proteção de push | A trava do GitHub que bloqueia um push com um segredo que ela reconhece. |
+| Pacote alucinado | Um nome de pacote que o modelo inventa. Antes de instalar, confira no registro, com o `npm view`. |
+| Licença | O texto que diz o que outras pessoas podem fazer com um código. Sem ela, todos os direitos ficam com o autor. |
