@@ -1,5 +1,8 @@
 const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const { join } = require("node:path");
 const test = require("node:test");
+const { runInNewContext } = require("node:vm");
 const {
   filterProjects,
   getLanguages,
@@ -31,6 +34,30 @@ test("renderLanguageFilters includes Todas and one button per language", () => {
 <button type="button" data-language="HTML" aria-pressed="false">HTML</button>
 <button type="button" data-language="Shell" aria-pressed="false">Shell</button>
 <button type="button" data-language="TypeScript" aria-pressed="false">TypeScript</button>`,
+  );
+});
+
+test("renderProjects displays a message when there are no projects", () => {
+  assert.equal(renderProjects([]), "<li>Nenhum projeto para mostrar.</li>");
+});
+
+test("the project list displays a message when loading fails", async () => {
+  const projectsList = { innerHTML: "" };
+  const script = readFileSync(
+    join(__dirname, "../site/js/projects.js"),
+    "utf8",
+  );
+
+  runInNewContext(script, {
+    document: { getElementById: () => projectsList },
+    fetch: () => Promise.reject(new Error("Falha de rede")),
+    console: { error() {} },
+  });
+  await new Promise(setImmediate);
+
+  assert.equal(
+    projectsList.innerHTML,
+    "<li>Não foi possível carregar os projetos.</li>",
   );
 });
 

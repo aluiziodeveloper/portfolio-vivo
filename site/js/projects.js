@@ -29,6 +29,10 @@ function renderLanguageFilters(projects) {
 }
 
 function renderProjects(projects) {
+  if (projects.length === 0) {
+    return "<li>Nenhum projeto para mostrar.</li>";
+  }
+
   return projects
     .map((project) => {
       const name = escapeHtml(project.name);
@@ -87,6 +91,8 @@ if (typeof document !== "undefined") {
       });
     })
     .catch((error) => {
+      projectsList.innerHTML =
+        "<li>Não foi possível carregar os projetos.</li>";
       console.error("Não foi possível carregar a lista de projetos.", error);
     });
 }
