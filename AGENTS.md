@@ -4,7 +4,7 @@ Instruções para os agentes de código (Copilot, Codex, Claude Code e outros) q
 
 ## O projeto
 
-O Portfólio Vivo da Lia Moraes: um site estático, em HTML e CSS, sem build e sem dependências. Ele é publicado no GitHub Pages pelo workflow `.github/workflows/pages.yml` a cada push na `main`.
+O Portfólio Vivo da Lia Moraes: um site estático, em HTML e CSS, sem build e sem dependências. Ele é publicado no GitHub Pages pelo job `deploy` do workflow `.github/workflows/ci.yml`, a cada push na `main`, depois do lint, dos testes e do Lighthouse.
 
 ## Estrutura
 

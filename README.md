@@ -62,7 +62,7 @@ Uma lista de tarefas no terminal, atualmente em andamento e sem repositório pú
 
 O site está publicado no GitHub Pages: https://aluiziodeveloper.github.io/portfolio-vivo/
 
-Cada push na `main` publica a versão nova, pelo workflow `.github/workflows/pages.yml`.
+Cada push na `main` publica a versão nova, pelo job `deploy` do workflow `.github/workflows/ci.yml`, depois do lint, dos testes e do Lighthouse.
 
 ## Visualização local
 
