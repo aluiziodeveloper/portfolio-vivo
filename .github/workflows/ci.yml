@@ -14,6 +14,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
+          cache: npm
       - name: Instalar as dependências
         run: npm ci
       - name: Rodar o lint
@@ -21,11 +22,15 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [24, 26]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version: ${{ matrix.node-version }}
+          cache: npm
       - name: Instalar as dependências
         run: npm ci
       - name: Rodar os testes
@@ -38,10 +43,19 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
+          cache: npm
       - name: Instalar as dependências
         run: npm ci
       - name: Medir a acessibilidade e o desempenho
         run: npx lhci autorun
+      - name: Guardar o relatório
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-report
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 7
 
   links:
     runs-on: ubuntu-latest
