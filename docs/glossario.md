@@ -136,3 +136,28 @@ Os termos do projeto, na ordem em que aparecem no curso. Cada módulo acrescenta
 | Proteção de push | A trava do GitHub que bloqueia um push com um segredo que ela reconhece. |
 | Pacote alucinado | Um nome de pacote que o modelo inventa. Antes de instalar, confira no registro, com o `npm view`. |
 | Licença | O texto que diz o que outras pessoas podem fazer com um código. Sem ela, todos os direitos ficam com o autor. |
+
+## Integração contínua
+
+| Termo | O que é |
+|---|---|
+| Integração contínua (CI) | Enviar código com frequência e, a cada envio, construir e testar numa máquina limpa. |
+| Evento | O que dispara um workflow: um `push`, um `pull_request`, o `workflow_dispatch`, entre outros. É a chave `on`. |
+| Job | Uma lista de steps que roda num mesmo runner. Os jobs rodam em paralelo, a menos que um espere o outro. |
+| Runner | A máquina que roda o job. A do GitHub é nova a cada execução. |
+| Step | Um passo do job: um comando, com `run`, ou uma action, com `uses`. |
+| Action | Um passo pronto e reutilizável, vindo de um repositório, como o `actions/checkout`. |
+| Fixar pelo hash | Usar a action pelo hash completo do commit, que não pode ser movido como uma tag. |
+| `needs` | A chave que faz um job esperar outros. Se um deles falha, o job que espera é pulado. |
+| `setup-node` | A action que instala o Node no runner, na versão pedida, e guarda o cache do npm. |
+| Check obrigatório | Um check que o ruleset exige verde antes do merge. É pedido pelo nome do job. |
+| Lighthouse CI | O Lighthouse rodando no CI: mede a acessibilidade e o desempenho do site e falha abaixo dos limiares. |
+| Cache | Arquivos guardados entre as execuções, por uma chave. Aqui, os downloads do npm, pela chave do `package-lock.json`. |
+| Matrix | O mesmo job rodando em várias combinações, como duas versões do Node, com um check para cada uma. |
+| `GITHUB_TOKEN` | O token que o workflow recebe em cada job e que expira no fim dele. A chave `permissions` diz o que ele pode fazer. |
+| Secret | Um valor guardado criptografado no repositório, como uma senha. O workflow lê com `${{ secrets.NOME }}`, e o log esconde. |
+| Variável | Um valor que não é segredo, como um endereço ou uma opção. O workflow lê com `${{ vars.NOME }}`. |
+| `if` no job | A condição que decide se o job roda, como `github.ref == 'refs/heads/main'`, para o deploy só na `main`. |
+| Composite action | Uma action feita de steps, num arquivo `action.yml`, com entradas lidas pelo contexto `inputs`. |
+| Workflow reutilizável | Um workflow inteiro, com os próprios jobs, chamado por outro workflow. |
+| `.nvmrc` | O arquivo com a versão do Node do projeto, lido pelo nvm na máquina e pelo `setup-node` no CI. |
