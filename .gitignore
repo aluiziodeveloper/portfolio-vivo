@@ -10,3 +10,6 @@ Thumbs.db
 
 # Dependências instaladas (chegam no módulo 08)
 node_modules/
+
+# Relatórios do Lighthouse CI (aula 09-05)
+.lighthouseci/
