@@ -1,0 +1,12 @@
+# Segredos e configurações locais: nunca vão para o repositório
+.env
+.env.*
+!.env.example
+*.key
+
+# Arquivos que o sistema operacional cria sozinho
+.DS_Store
+Thumbs.db
+
+# Dependências instaladas (chegam no módulo 08)
+node_modules/
