@@ -161,3 +161,24 @@ Os termos do projeto, na ordem em que aparecem no curso. Cada módulo acrescenta
 | Composite action | Uma action feita de steps, num arquivo `action.yml`, com entradas lidas pelo contexto `inputs`. |
 | Workflow reutilizável | Um workflow inteiro, com os próprios jobs, chamado por outro workflow. |
 | `.nvmrc` | O arquivo com a versão do Node do projeto, lido pelo nvm na máquina e pelo `setup-node` no CI. |
+
+## Segurança e releases
+
+| Termo | O que é |
+|---|---|
+| Cadeia de suprimentos | Tudo de que o projeto depende para existir: os pacotes do npm, as actions dos workflows e as ferramentas que montam e publicam o site. |
+| Dependência direta | Um pacote que o projeto pede no `package.json`. As indiretas vêm junto, pedidas pelas diretas, e ficam no `package-lock.json`. |
+| Dependabot | O robô do GitHub que avisa das falhas conhecidas nas dependências e abre pull requests com as versões novas. |
+| Atualização de segurança | O pull request que o Dependabot abre sozinho quando uma dependência tem uma falha conhecida com correção. |
+| `dependabot.yml` | A configuração das atualizações de versão: quais ecossistemas, em quais pastas, com que frequência e com que prefixo. |
+| Secret scanning | A busca de segredos, como tokens e chaves, no que já está no repositório. |
+| Push protection | A trava que recusa um push com um segredo que o GitHub reconhece, antes de ele entrar no repositório. |
+| Code scanning | A varredura do código em busca de falhas. Os resultados viram alertas na aba Security e nos pull requests. |
+| CodeQL | O motor de análise do GitHub: segue o caminho dos dados no código, com consultas para cada tipo de falha. |
+| Cross-site scripting (XSS) | Uma falha em que um valor de fora, como um parâmetro da URL, vira código na página de outra pessoa. |
+| Copilot Autofix | A sugestão de correção que o Copilot escreve para um alerta do code scanning. Quando vem, você revisa como qualquer código. |
+| release-please | A ferramenta que lê os commits no padrão Conventional Commits e mantém o pull request da próxima versão, com o changelog. |
+| Pull request da release | O pull request aberto pelo release-please. Ao ser juntado, cria a tag e a release. |
+| Manifesto | O `.release-please-manifest.json`, com a versão atual do projeto. |
+| OpenSSF Scorecard | A ferramenta que confere as práticas de segurança de um repositório e dá uma nota de 0 a 10, com o motivo de cada verificação. |
+| Badge | Uma pequena imagem no README que mostra um estado, como o do CI ou a nota do Scorecard. |
