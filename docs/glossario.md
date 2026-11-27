@@ -17,3 +17,22 @@ Os termos do projeto, na ordem em que aparecem no curso. Cada módulo acrescenta
 | Conventional Commits | O padrão das mensagens: `tipo: resumo` em inglês, como `feat: add the about section`. O tipo diz a natureza da mudança (`feat`, `fix`, `docs`, `style`, `chore`...). |
 | `.gitignore` | A lista do que o Git não deve rastrear: segredos, arquivos do sistema e dependências instaladas. |
 | Rastreado | Arquivo que o Git já conhece (está em algum commit ou no stage). Um arquivo novo é "não rastreado" até o primeiro `git add`. |
+
+## Desfazer sem medo
+
+| Termo | O que é |
+|---|---|
+| Objeto | O que o Git guarda em `.git/objects`: blobs, trees, commits e tags anotadas. Cada objeto é identificado pelo hash do próprio conteúdo. |
+| Blob | O objeto com o conteúdo de um arquivo, sem o nome dele. |
+| Tree | O objeto que representa uma pasta: a lista de nomes, cada um apontando para um blob ou para outra tree. |
+| `git restore` | Descarta as mudanças de um arquivo no diretório de trabalho, voltando à versão do stage. |
+| `git restore --staged` | Tira um arquivo do stage. O arquivo no disco continua como está. |
+| `git commit --amend` | Troca o último commit por um novo, com o stage atual e, se quiser, outra mensagem. O hash muda. |
+| `git reset --soft` | Move a branch para outro commit e mantém o stage e o diretório de trabalho. |
+| `git reset --mixed` | O padrão do `git reset`: move a branch e volta o stage, mas mantém o diretório de trabalho. |
+| `git reset --hard` | Move a branch e volta o stage e o diretório de trabalho. Apaga as mudanças que não estavam em nenhum commit. |
+| Reescrever a história | Trocar commits que já existem (com `--amend` ou `reset`). Os hashes mudam, por isso não se faz no que já foi publicado. |
+| `git revert` | Cria um commit novo que desfaz as mudanças de outro commit, sem reescrever a história. |
+| Reflog | O registro local de por onde o HEAD andou. É nele que se acha um commit "perdido" depois de um `reset --hard`. |
+| Stash | Uma pilha onde o Git guarda as mudanças ainda sem commit e limpa o diretório de trabalho. O `git stash pop` traz as mudanças de volta. |
+| Checkpoint | Um ponto seguro antes de deixar um agente de IA mexer no projeto: o `git status` limpo ou um commit. Se o resultado não servir, você volta para ele. |
