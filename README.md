@@ -1,5 +1,9 @@
 # Lia Moraes · Portfólio
 
+[![CI](https://github.com/aluiziodeveloper/portfolio-vivo/actions/workflows/ci.yml/badge.svg)](https://github.com/aluiziodeveloper/portfolio-vivo/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/aluiziodeveloper/portfolio-vivo/actions/workflows/codeql.yml/badge.svg)](https://github.com/aluiziodeveloper/portfolio-vivo/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/aluiziodeveloper/portfolio-vivo/badge)](https://scorecard.dev/viewer/?uri=github.com/aluiziodeveloper/portfolio-vivo)
+
 Portfólio pessoal de Lia Moraes, desenvolvedora front-end em formação. O site reúne uma apresentação, habilidades, projetos e formas de contato em uma página HTML simples.
 
 Este projeto também documenta a evolução do aprendizado em programação e Git: cada mudança é registrada no histórico do repositório.
