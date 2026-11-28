@@ -55,3 +55,23 @@ Os termos do projeto, na ordem em que aparecem no curso. Cada módulo acrescenta
 | Cherry-pick | Traz para a branch atual a mudança de um commit escolhido, num commit novo. |
 | Tag leve | Só um nome para um commit, como as tags `aula-` do curso. |
 | Tag anotada | Um objeto do Git com quem marcou, quando e uma mensagem. É a tag das versões, como a `v0.1.0`. |
+
+## O repositório na nuvem
+
+| Termo | O que é |
+|---|---|
+| Remoto | Um repositório em outro lugar, como o GitHub, com que o seu troca commits. O `git remote -v` mostra o endereço. |
+| `origin` | O nome padrão do remoto principal. O `git clone` cria esse nome sozinho; com o `git remote add`, você escolhe. |
+| GitHub | Um serviço que guarda repositórios Git na nuvem e acrescenta o que o Git não tem, como a página do projeto. O Git funciona sem ele. |
+| Chave SSH | Um par de arquivos: a chave privada fica na sua máquina, e a pública vai para a conta no GitHub. Prova quem você é sem senha. |
+| `ssh-agent` | O programa que guarda a chave destravada durante a sessão, para você digitar a senha da chave uma vez só. |
+| GitHub CLI (`gh`) | O GitHub no terminal: login, chaves, repositórios e a API, sem abrir o navegador. |
+| Commit assinado | Um commit com a assinatura da sua chave. O GitHub confere com a chave de assinatura da conta e mostra o selo Verified. |
+| E-mail noreply | O endereço que o GitHub dá a cada conta. É verificado e não expõe o seu e-mail nos commits públicos. |
+| `git push` | Envia os commits da branch para o remoto. As tags vão à parte, com o `--tags` ou pelo nome. |
+| Upstream | A branch remota ligada à sua, como a `origin/main` da `main`. O `git push -u` liga; o `git clone` já liga sozinho. |
+| `origin/main` | A última notícia que a sua máquina tem da `main` do remoto. Só muda com o `fetch`, o `pull` ou o `push`. |
+| `git clone` | Baixa o repositório inteiro, com o histórico e as tags, já ligado ao `origin`. |
+| `git fetch` | Busca os commits novos do remoto e move só as branches `origin/`. A sua branch e os seus arquivos não mudam. |
+| `git pull` | Faz o fetch e o merge da branch remota na sua. |
+| README | O arquivo que o GitHub mostra na página do repositório: a vitrine do projeto. |
