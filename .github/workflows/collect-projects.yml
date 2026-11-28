@@ -16,6 +16,8 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
@@ -33,12 +35,16 @@ jobs:
             echo "Nenhuma mudança nos projetos."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$BRANCH"
-          git add site/data/projects.json
-          git commit -m "$TITULO"
-          git push --force origin "$BRANCH"
+          R=$GITHUB_REPOSITORY
+          ARQ=site/data/projects.json
+          if gh api "repos/$R/git/ref/heads/$BRANCH" > /dev/null 2>&1; then
+            gh api -X PATCH "repos/$R/git/refs/heads/$BRANCH" -f sha="$GITHUB_SHA" -F force=true > /dev/null
+          else
+            gh api "repos/$R/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$GITHUB_SHA" > /dev/null
+          fi
+          SHA=$(gh api "repos/$R/contents/$ARQ?ref=$BRANCH" --jq .sha)
+          gh api -X PUT "repos/$R/contents/$ARQ" -f message="$TITULO" -f branch="$BRANCH" \
+            -f sha="$SHA" -f content="$(base64 -w0 "$ARQ")" > /dev/null
           if [ -z "$(gh pr list --head "$BRANCH" --json number --jq '.[].number')" ]; then
             gh pr create --head "$BRANCH" --title "$TITULO" \
               --body "A coleta agendada achou mudanças nos seus projetos. Feche e reabra este pull request para os checks rodarem."
