@@ -54,3 +54,16 @@ footer ul {
   border-radius: 999px;
   background: #ccfbf1;
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161b;
+    --text: #e6e8ec;
+    --muted: #9aa3b2;
+    --accent: #5eead4;
+  }
+
+  #habilidades li {
+    background: #134e4a;
+  }
+}
