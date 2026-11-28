@@ -72,6 +72,18 @@ footer ul,
   color: var(--bg);
 }
 
+#projeto-destaque:not(:empty) {
+  padding: 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+}
+
+#projeto-destaque > p:first-child {
+  margin: 0;
+  color: var(--accent);
+  font-weight: bold;
+}
+
 #habilidades ul {
   display: flex;
   flex-wrap: wrap;

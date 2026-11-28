@@ -18,6 +18,14 @@ function filterProjects(projects, language) {
     : projects;
 }
 
+function splitFeatured(projects) {
+  const featuredIndex = projects.findIndex((project) => project.featured);
+  return {
+    featured: projects[featuredIndex],
+    remaining: projects.filter((_, index) => index !== featuredIndex),
+  };
+}
+
 function renderLanguageFilters(projects) {
   return [
     `<button type="button" data-language="" aria-pressed="true">Todas</button>`,
@@ -28,23 +36,27 @@ function renderLanguageFilters(projects) {
   ].join("\n");
 }
 
+function renderProjectContent(project) {
+  const name = escapeHtml(project.name);
+  const heading = project.url
+    ? `<a href="${escapeHtml(project.url)}">${name}</a>`
+    : name;
+
+  return `<h3>${heading}</h3>
+  <p>${escapeHtml(project.description)}</p>`;
+}
+
 function renderProjects(projects) {
   if (projects.length === 0) {
     return "<li>Nenhum projeto para mostrar.</li>";
   }
 
   return projects
-    .map((project) => {
-      const name = escapeHtml(project.name);
-      const heading = project.url
-        ? `<a href="${escapeHtml(project.url)}">${name}</a>`
-        : name;
-
-      return `<li>
-  <h3>${heading}</h3>
-  <p>${escapeHtml(project.description)}</p>
-</li>`;
-    })
+    .map(
+      (project) => `<li>
+  ${renderProjectContent(project)}
+</li>`,
+    )
     .join("\n");
 }
 
@@ -54,11 +66,13 @@ if (typeof module !== "undefined" && module.exports) {
     getLanguages,
     renderLanguageFilters,
     renderProjects,
+    splitFeatured,
   };
 }
 
 if (typeof document !== "undefined") {
   const languageFilters = document.getElementById("filtros-linguagem");
+  const featuredProject = document.getElementById("projeto-destaque");
   const projectsList = document.getElementById("lista-projetos");
 
   fetch("data/projects.json")
@@ -70,8 +84,19 @@ if (typeof document !== "undefined") {
       return response.json();
     })
     .then((projects) => {
+      function updateProjects(language) {
+        const { featured, remaining } = splitFeatured(
+          filterProjects(projects, language),
+        );
+        featuredProject.innerHTML = featured
+          ? `<p>Em destaque</p>\n${renderProjectContent(featured)}`
+          : "";
+        projectsList.innerHTML =
+          featured && remaining.length === 0 ? "" : renderProjects(remaining);
+      }
+
       languageFilters.innerHTML = renderLanguageFilters(projects);
-      projectsList.innerHTML = renderProjects(projects);
+      updateProjects("");
       languageFilters.addEventListener("click", (event) => {
         const selectedButton = event.target.closest("button[data-language]");
         if (!selectedButton) {
@@ -85,9 +110,7 @@ if (typeof document !== "undefined") {
           );
         }
 
-        projectsList.innerHTML = renderProjects(
-          filterProjects(projects, selectedButton.dataset.language),
-        );
+        updateProjects(selectedButton.dataset.language);
       });
     })
     .catch((error) => {

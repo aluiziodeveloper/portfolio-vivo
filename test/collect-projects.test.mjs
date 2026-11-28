@@ -10,7 +10,11 @@ const repos = JSON.parse(
 test("toProjects filters forks and repositories without the topic and sorts by name", () => {
   assert.deepEqual(
     toProjects([
-      ...repos,
+      ...repos.map((repo) =>
+        repo.name === "portfolio-vivo"
+          ? { ...repo, topics: [...repo.topics, "destaque"] }
+          : repo,
+      ),
       {
         description: "Fork with the topic",
         fork: true,
@@ -26,6 +30,7 @@ test("toProjects filters forks and repositories without the topic and sorts by n
           "Laboratório de missões do curso Git e GitHub na Era da IA: cenários de Git com verificador automático",
         url: "https://github.com/aluiziodeveloper/laboratorio-git",
         language: "Shell",
+        featured: false,
       },
       {
         name: "portfolio-vivo",
@@ -33,6 +38,7 @@ test("toProjects filters forks and repositories without the topic and sorts by n
           "Portfólio Vivo: solução de referência do curso Git e GitHub na Era da IA, uma tag por aula",
         url: "https://github.com/aluiziodeveloper/portfolio-vivo",
         language: "HTML",
+        featured: true,
       },
     ],
   );
@@ -55,6 +61,7 @@ test("toProjects uses an empty description when the repository has none", () => 
         description: "",
         url: "https://example.com/sem-descricao",
         language: "",
+        featured: false,
       },
     ],
   );

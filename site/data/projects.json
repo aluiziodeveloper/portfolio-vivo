@@ -3,12 +3,14 @@
     "name": "laboratorio-git",
     "description": "Laboratório de missões do curso Git e GitHub na Era da IA: cenários de Git com verificador automático",
     "url": "https://github.com/aluiziodeveloper/laboratorio-git",
-    "language": "Shell"
+    "language": "Shell",
+    "featured": false
   },
   {
     "name": "portfolio-vivo",
     "description": "Portfólio Vivo: solução de referência do curso Git e GitHub na Era da IA, uma tag por aula",
     "url": "https://github.com/aluiziodeveloper/portfolio-vivo",
-    "language": "HTML"
+    "language": "HTML",
+    "featured": true
   }
 ]
