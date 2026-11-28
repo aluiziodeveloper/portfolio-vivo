@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { toProjects } from "../scripts/collect-projects.mjs";
+import { apiHeaders, toProjects } from "../scripts/collect-projects.mjs";
 
 const repos = JSON.parse(
   readFileSync(new URL("./fixtures/repos.json", import.meta.url), "utf8"),
@@ -65,4 +65,14 @@ test("toProjects uses an empty description when the repository has none", () => 
       },
     ],
   );
+});
+
+test("apiHeaders sends the token only when there is one", () => {
+  assert.deepEqual(apiHeaders(undefined), {
+    Accept: "application/vnd.github+json",
+  });
+  assert.deepEqual(apiHeaders("abc"), {
+    Accept: "application/vnd.github+json",
+    Authorization: "Bearer abc",
+  });
 });

@@ -15,9 +15,18 @@ export function toProjects(repos) {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+export function apiHeaders(token) {
+  const headers = { Accept: "application/vnd.github+json" };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  return headers;
+}
+
 async function collectProjects(login) {
   const response = await fetch(
     `https://api.github.com/users/${encodeURIComponent(login)}/repos?per_page=100`,
+    { headers: apiHeaders(process.env.GITHUB_TOKEN) },
   );
   if (!response.ok) {
     throw new Error(
