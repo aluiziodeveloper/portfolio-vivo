@@ -75,3 +75,23 @@ Os termos do projeto, na ordem em que aparecem no curso. Cada módulo acrescenta
 | `git fetch` | Busca os commits novos do remoto e move só as branches `origin/`. A sua branch e os seus arquivos não mudam. |
 | `git pull` | Faz o fetch e o merge da branch remota na sua. |
 | README | O arquivo que o GitHub mostra na página do repositório: a vitrine do projeto. |
+
+## Colaboração no GitHub
+
+| Termo | O que é |
+|---|---|
+| GitHub Flow | O fluxo do módulo: uma branch por mudança, um pull request, a revisão e o merge na `main`. |
+| Issue | Uma tarefa ou um defeito registrado no repositório, com o que falta e o critério de aceite. |
+| Label | Uma etiqueta na issue ou no pull request, como `bug` ou `documentation`, para filtrar e organizar. |
+| GitHub Projects | Um quadro com as issues em colunas, como "Todo", "In Progress" e "Done". |
+| Pull request | O pedido para juntar uma branch em outra, com o diff, a conversa e a revisão num lugar só. |
+| `Closes #` | Escrito no pull request, fecha a issue com esse número quando o pull request entra na `main`. |
+| Squash | Junta os commits do pull request num commit só na `main`, com o número do pull request na mensagem. |
+| Ruleset | As regras de uma branch no GitHub, como a `main` só aceitar mudanças por pull request. |
+| Code review | A revisão de um pull request: comentar, sugerir uma mudança, aprovar ou pedir mudanças. |
+| CODEOWNERS | O arquivo que diz quem é dono de cada parte do repositório e é chamado para revisar. |
+| CONTRIBUTING | O arquivo que explica como contribuir com o projeto. |
+| Fork | Uma cópia de um repositório de outra pessoa na sua conta, de onde sai o seu pull request. |
+| Remoto `upstream` | No clone de um fork, o repositório original; o `origin` é o seu fork. |
+| Check | Uma verificação que roda no pull request, como o Validar do Mural dos Alunos, e passa ou falha. |
+| Copilot CLI | O Copilot no terminal. Revisa um diff, mas quem confere e decide é você. |
