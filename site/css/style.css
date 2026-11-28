@@ -40,3 +40,17 @@ footer ul {
   padding: 0;
   list-style: none;
 }
+
+#habilidades ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+#habilidades li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #ccfbf1;
+}
