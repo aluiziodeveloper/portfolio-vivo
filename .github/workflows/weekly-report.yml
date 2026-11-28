@@ -2,7 +2,8 @@ name: Weekly report
 
 on:
   schedule:
-    - cron: '0 12 * * 1'
+    - cron: '17 9 * * 1'
+      timezone: America/Sao_Paulo
   workflow_dispatch:
 
 permissions: {}
