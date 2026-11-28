@@ -201,3 +201,21 @@ Os termos do projeto, na ordem em que aparecem no curso. Cada módulo acrescenta
 | `@copilot` no pull request | O comentário que pede um ajuste ao agente. Ele reage com 👀 e trabalha na mesma branch. |
 | Rascunho | Um pull request que ainda não pode ser juntado. O `gh pr ready` marca como pronto, e no do agente só uma pessoa faz isso. |
 | Créditos de IA | A medida de uso do Copilot: um crédito vale um centavo de dólar, e o Pro traz 1.500 por mês. |
+
+## IA nos workflows
+
+| Termo | O que é |
+|---|---|
+| `actions/ai-inference` | Uma action que manda um prompt ao Copilot CLI, dentro do runner, e devolve a resposta numa saída do passo. |
+| `copilot-requests: write` | A permissão que deixa um job fazer pedidos ao Copilot com o `GITHUB_TOKEN`, sem token pessoal. |
+| Agentic Workflows | Workflows escritos em Markdown, com um agente que usa ferramentas, compilados pelo `gh aw` num arquivo `.lock.yml`. |
+| Safe outputs | As escritas de um workflow agêntico, feitas em jobs separados, depois do agente, que só lê. |
+| Prompt de sistema | As instruções fixas do pedido: o papel da IA, o formato da resposta e o aviso de que o texto recebido é dado. |
+| `COPILOT_GITHUB_TOKEN` | A variável de ambiente que entrega o token ao Copilot CLI. Sem ela, o CLI falha sem autenticação. |
+| `workflow_call` | O evento que deixa um workflow ser chamado por outro, como o resumo chamado depois da release. |
+| Triagem | Classificar cada issue nova, com labels, para ela chegar a quem cuida. |
+| Prompt injection | Um texto de fora com instruções para a IA, às vezes escondidas, para ela fazer o que não devia. |
+| Script injection | Um texto de fora que entra direto num comando, por uma expressão `${{ }}`, e vira código no runner. |
+| Mínimo de permissão | Cada job só com o que precisa: o que lê texto de fora não escreve, e o que escreve confere antes. |
+| `schedule` | O evento que roda um workflow num horário, com a sintaxe do cron, a partir da branch padrão. |
+| `timezone` | O fuso do agendamento. Sem ele, o cron conta em UTC. |
