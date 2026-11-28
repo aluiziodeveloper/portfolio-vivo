@@ -36,3 +36,22 @@ Os termos do projeto, na ordem em que aparecem no curso. Cada módulo acrescenta
 | Reflog | O registro local de por onde o HEAD andou. É nele que se acha um commit "perdido" depois de um `reset --hard`. |
 | Stash | Uma pilha onde o Git guarda as mudanças ainda sem commit e limpa o diretório de trabalho. O `git stash pop` traz as mudanças de volta. |
 | Checkpoint | Um ponto seguro antes de deixar um agente de IA mexer no projeto: o `git status` limpo ou um commit. Se o resultado não servir, você volta para ele. |
+
+## Branches, merge e conflitos
+
+| Termo | O que é |
+|---|---|
+| Branch | Um nome que aponta para um commit. Criar uma branch não copia arquivos: o Git só grava um ponteiro novo. |
+| `git switch -c` | Cria uma branch e passa para ela. Sem o `-c`, o `git switch` só troca de branch, e os arquivos do disco mudam junto. |
+| HEAD destacado | O HEAD apontando direto para um commit, e não para uma branch. Um commit feito assim não fica em nenhuma branch. |
+| Fast-forward | O merge em que a branch de destino não andou: o Git só move o ponteiro para a frente, sem commit novo. |
+| Merge de três vias | O merge em que as duas branches andaram: o Git compara cada lado com a base comum e grava um commit de merge, com dois pais. |
+| Conflito | Quando as duas branches mudaram o mesmo trecho de um arquivo e o Git não sabe qual versão fica. O merge para e espera você decidir. |
+| Marcadores de conflito | As linhas `<<<<<<<`, `=======` e `>>>>>>>` que o Git escreve no arquivo em conflito. Apague todas antes do `git add`. |
+| `ours` e `theirs` | No merge, `ours` é a branch em que você está, e `theirs` é a que chega. No rebase, os papéis se invertem. |
+| `git merge --abort` | Desiste de um merge parado e volta para o commit de antes. |
+| Rebase | Reaplica os commits de uma branch sobre a ponta de outra, para a história ficar em linha reta. Cria commits novos, com hashes novos. |
+| Rebase interativo | O `git rebase -i`: abre a lista de commits no editor para juntar (`fixup`), renomear (`reword`) ou reordenar, antes de publicar. |
+| Cherry-pick | Traz para a branch atual a mudança de um commit escolhido, num commit novo. |
+| Tag leve | Só um nome para um commit, como as tags `aula-` do curso. |
+| Tag anotada | Um objeto do Git com quem marcou, quando e uma mensagem. É a tag das versões, como a `v0.1.0`. |
