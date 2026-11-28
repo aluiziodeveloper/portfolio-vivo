@@ -182,3 +182,22 @@ Os termos do projeto, na ordem em que aparecem no curso. Cada módulo acrescenta
 | Manifesto | O `.release-please-manifest.json`, com a versão atual do projeto. |
 | OpenSSF Scorecard | A ferramenta que confere as práticas de segurança de um repositório e dá uma nota de 0 a 10, com o motivo de cada verificação. |
 | Badge | Uma pequena imagem no README que mostra um estado, como o do CI ou a nota do Scorecard. |
+
+## Agentes no GitHub
+
+| Termo | O que é |
+|---|---|
+| Copilot cloud agent | O agente do Copilot que trabalha no GitHub, num ambiente próprio, e entrega o resultado num pull request. Só nos planos pagos. |
+| Delegar | Entregar uma tarefa inteira ao agente e revisar o resultado depois, em vez de acompanhar cada passo. |
+| Especificação | O corpo da issue escrito para quem vai fazer a tarefa, pessoa ou agente: o que falta, o critério de aceite, os arquivos, o que fica de fora e como conferir. |
+| Fora do escopo | A parte da issue que diz o que a tarefa não deve mudar. |
+| Atribuir ao Copilot | Pôr o Copilot como responsável pela issue, com `gh issue edit` e `--add-assignee "@copilot"`. Ele recebe o título, a descrição e os comentários daquele momento. |
+| Sessão | Um período de trabalho do agente, aberto pela atribuição ou por um comentário com `@copilot`. Cada sessão consome créditos de IA. |
+| Branch `copilot/` | A branch que o agente cria para a tarefa. É a única em que ele consegue enviar commits. |
+| `[WIP]` | Abreviação de *work in progress*, trabalho em andamento. Fica no título do pull request do agente enquanto a sessão trabalha. |
+| `Initial plan` | O primeiro commit do agente, sem mudança de arquivo, que abre o pull request. Some no squash. |
+| `Co-authored-by` | A linha da mensagem que registra um coautor do commit. Nos commits do agente, quem pediu é o autor, e o agente, o coautor. |
+| Approve and run workflows | O botão que libera os workflows do pull request do agente. Até alguém com escrita aprovar, eles ficam parados. |
+| `@copilot` no pull request | O comentário que pede um ajuste ao agente. Ele reage com 👀 e trabalha na mesma branch. |
+| Rascunho | Um pull request que ainda não pode ser juntado. O `gh pr ready` marca como pronto, e no do agente só uma pessoa faz isso. |
+| Créditos de IA | A medida de uso do Copilot: um crédito vale um centavo de dólar, e o Pro traz 1.500 por mês. |
