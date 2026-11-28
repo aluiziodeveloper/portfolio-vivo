@@ -23,18 +23,31 @@ export function apiHeaders(token) {
   return headers;
 }
 
-async function collectProjects(login) {
-  const response = await fetch(
-    `https://api.github.com/users/${encodeURIComponent(login)}/repos?per_page=100`,
-    { headers: apiHeaders(process.env.GITHUB_TOKEN) },
-  );
+async function getJson(url) {
+  const response = await fetch(url, {
+    headers: apiHeaders(process.env.GITHUB_TOKEN),
+  });
   if (!response.ok) {
     throw new Error(
       `GitHub API request failed: ${response.status} ${response.statusText}`,
     );
   }
 
-  const projects = toProjects(await response.json());
+  return response.json();
+}
+
+async function collectProjects(login) {
+  const user = encodeURIComponent(login);
+  const projects = toProjects(
+    await getJson(`https://api.github.com/users/${user}/repos?per_page=100`),
+  );
+  for (const project of projects) {
+    const languages = await getJson(
+      `https://api.github.com/repos/${user}/${encodeURIComponent(project.name)}/languages`,
+    );
+    project.languages = Object.keys(languages);
+  }
+
   const outputPath = resolve("site/data/projects.json");
   await mkdir(dirname(outputPath), { recursive: true });
   await writeFile(outputPath, `${JSON.stringify(projects, null, 2)}\n`);

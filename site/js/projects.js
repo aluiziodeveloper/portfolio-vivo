@@ -43,7 +43,7 @@ function renderProjectContent(project) {
     : name;
 
   return `<h3>${heading}</h3>
-  <p>${escapeHtml(project.description)}</p>`;
+  <p>${escapeHtml(project.summary || project.description)}</p>`;
 }
 
 function renderProjects(projects) {

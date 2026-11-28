@@ -77,6 +77,15 @@ test("renderProjects displays a message when there are no projects", () => {
   assert.equal(renderProjects([]), "<li>Nenhum projeto para mostrar.</li>");
 });
 
+test("renderProjects shows the summary, or the description without one", () => {
+  const html = renderProjects([
+    { name: "a", description: "Descrição A", summary: "Resumo A" },
+    { name: "b", description: "Descrição B" },
+  ]);
+  assert.match(html, /<p>Resumo A<\/p>/);
+  assert.match(html, /<p>Descrição B<\/p>/);
+});
+
 test("the project list displays a message when loading fails", async () => {
   const projectsList = { innerHTML: "" };
   const script = readFileSync(
