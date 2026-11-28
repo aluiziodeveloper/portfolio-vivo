@@ -4,13 +4,24 @@
     "description": "Laboratório de missões do curso Git e GitHub na Era da IA: cenários de Git com verificador automático",
     "url": "https://github.com/aluiziodeveloper/laboratorio-git",
     "language": "Shell",
-    "featured": false
+    "featured": false,
+    "languages": [
+      "Shell"
+    ],
+    "summary": "Laboratório prático de missões sobre Git e GitHub, com cenários e verificação automática. Desenvolvido em Shell."
   },
   {
     "name": "portfolio-vivo",
     "description": "Portfólio Vivo: solução de referência do curso Git e GitHub na Era da IA, uma tag por aula",
     "url": "https://github.com/aluiziodeveloper/portfolio-vivo",
     "language": "JavaScript",
-    "featured": true
+    "featured": true,
+    "languages": [
+      "JavaScript",
+      "TypeScript",
+      "HTML",
+      "CSS"
+    ],
+    "summary": "Portfólio de referência do curso Git e GitHub na Era da IA, organizado em etapas de aula. Construído com JavaScript, TypeScript, HTML e CSS."
   }
 ]
