@@ -31,7 +31,7 @@ Tecnologias em estudo:
 
 ### Portfólio Vivo
 
-Este site, versionado com Git desde o primeiro commit e guardado no GitHub.
+Este site, versionado com Git desde o primeiro commit e guardado no GitHub. Desde a versão 2.0.0, ele se atualiza sozinho com os meus projetos.
 
 ### Laboratório de Git
 
@@ -42,6 +42,13 @@ Repositório: https://github.com/aluiziodeveloper/laboratorio-git
 ### Organizador de tarefas
 
 Uma lista de tarefas no terminal, atualmente em andamento e sem repositório público.
+
+## Como o portfólio se atualiza
+
+- Toda segunda, um workflow coleta os meus repositórios públicos com o tópico `portfolio-vivo` e abre um pull request com a lista nova.
+- A IA propõe um resumo para cada projeto novo ou mudado. Regras conferem o tamanho e as linguagens, e sem resumo fica a descrição.
+- Nada entra no site sem a minha aprovação no pull request.
+- O README do meu perfil copia a lista de projetos toda segunda.
 
 ## Estrutura do projeto
 

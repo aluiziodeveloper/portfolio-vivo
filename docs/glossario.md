@@ -219,3 +219,14 @@ Os termos do projeto, na ordem em que aparecem no curso. Cada módulo acrescenta
 | Mínimo de permissão | Cada job só com o que precisa: o que lê texto de fora não escreve, e o que escreve confere antes. |
 | `schedule` | O evento que roda um workflow num horário, com a sintaxe do cron, a partir da branch padrão. |
 | `timezone` | O fuso do agendamento. Sem ele, o cron conta em UTC. |
+
+## O projeto final
+
+| Termo | O que é |
+|---|---|
+| Commit pela API | O commit criado pela API de conteúdo com o `GITHUB_TOKEN`: o GitHub assina, e ele passa na regra de commits assinados. |
+| Pull request do robô | O aberto com o `GITHUB_TOKEN`: ele não dispara workflows, e os checks só rodam depois de fechar e reabrir. |
+| Resumo com regras | O texto da IA conferido por código antes de entrar: tamanho máximo e só as linguagens que a API lista. Sem resumo válido, fica a descrição. |
+| Marcadores | Dois comentários do HTML que delimitam, num arquivo, o trecho que um workflow pode reescrever. |
+| `Release-As` | O rodapé de commit que diz ao release-please qual versão abrir, em vez da que ele calcularia. |
+| Versão major | O primeiro número da versão. Muda quando o projeto muda de forma que quem usa precisa saber, como na 2.0.0 do portfólio. |
