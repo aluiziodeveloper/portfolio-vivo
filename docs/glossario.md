@@ -95,3 +95,21 @@ Os termos do projeto, na ordem em que aparecem no curso. Cada módulo acrescenta
 | Remoto `upstream` | No clone de um fork, o repositório original; o `origin` é o seu fork. |
 | Check | Uma verificação que roda no pull request, como o Validar do Mural dos Alunos, e passa ou falha. |
 | Copilot CLI | O Copilot no terminal. Revisa um diff, mas quem confere e decide é você. |
+
+## O portfólio no ar
+
+| Termo | O que é |
+|---|---|
+| GitHub Pages | O serviço do GitHub que publica um site estático a partir de um repositório, em `https://<login>.github.io/<repositório>/`. |
+| Site estático | Um site feito só de arquivos prontos, como HTML, CSS e imagens, sem um servidor que monta a página a cada visita. |
+| Fonte do Pages | De onde o Pages publica: uma branch, na raiz ou na pasta `/docs`, ou um workflow do GitHub Actions, como o deste portfólio. |
+| Workflow | Um arquivo YAML em `.github/workflows` que diz o que o GitHub Actions roda e quando. |
+| `workflow_dispatch` | O gatilho que deixa rodar um workflow quando você pedir, na aba Actions ou com o `gh workflow run`. |
+| Artefato | Um pacote de arquivos que um workflow guarda. No Pages, é a pasta `site` empacotada. |
+| README de perfil | O README do repositório com o nome da sua conta. O GitHub mostra ele no topo do seu perfil. |
+| Versionamento semântico (SemVer) | A versão no formato `MAIOR.MENOR.CORREÇÃO`: a maior quebra a compatibilidade, a menor traz algo novo e compatível, e a correção conserta sem quebrar. |
+| Pré-lançamento | Uma versão antes da final, com um sufixo depois do hífen, como `1.0.0-rc.1`. |
+| CHANGELOG | O arquivo que conta, para pessoas, o que mudou em cada versão, da mais nova para a mais antiga. |
+| Release | Uma tag com uma página no GitHub: o título, as notas e os arquivos da versão. |
+| Notas geradas | As notas que o GitHub monta para uma release, com os pull requests juntados desde a versão anterior. |
+| `git describe` | Mostra a tag mais próxima da `HEAD` e quantos commits a `HEAD` tem depois dela. |
