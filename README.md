@@ -58,6 +58,12 @@ Uma lista de tarefas no terminal, atualmente em andamento e sem repositório pú
 - `docs/glossario.md`: termos estudados sobre Git, desde os primeiros commits até branches, merge, rebase e tags.
 - `.gitignore`: exclusões de segredos, configurações locais, arquivos do sistema e dependências instaladas.
 
+## No ar
+
+O site está publicado no GitHub Pages: https://aluiziodeveloper.github.io/portfolio-vivo/
+
+Cada push na `main` publica a versão nova, pelo workflow `.github/workflows/pages.yml`.
+
 ## Visualização local
 
 Como o projeto é composto por arquivos HTML e CSS estáticos, abra `site/index.html` diretamente no navegador.
