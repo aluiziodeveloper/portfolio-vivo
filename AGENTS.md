@@ -1,0 +1,34 @@
+# AGENTS.md
+
+Instruções para os agentes de código (Copilot, Codex, Claude Code e outros) que trabalham neste repositório.
+
+## O projeto
+
+O Portfólio Vivo da Lia Moraes: um site estático, em HTML e CSS, sem build e sem dependências. Ele é publicado no GitHub Pages pelo workflow `.github/workflows/pages.yml` a cada push na `main`.
+
+## Estrutura
+
+- `site/`: o site publicado (`index.html` e `css/style.css`). É a única pasta que vai ao ar.
+- `docs/glossario.md`: o glossário do curso. Não é publicado.
+- `.github/`: os modelos de issue e de pull request, o `CODEOWNERS` e os workflows.
+- `CHANGELOG.md`: as mudanças de cada versão, no formato do Keep a Changelog.
+
+## Como conferir uma mudança
+
+- Abra `site/index.html` no navegador e confira os temas claro e escuro.
+- Use só caminhos relativos no HTML, como `css/style.css`: o site fica em `/portfolio-vivo/`.
+- Ainda não há testes nem lint.
+
+## Convenções
+
+- O conteúdo do site, do glossário e da documentação é em português do Brasil.
+- Branches, commits e títulos de pull request são em inglês, no padrão Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`).
+- Uma branch por mudança, a partir da `main`. A `main` só aceita pull request.
+- Uma mudança pequena por vez: não misture assuntos.
+
+## Limites
+
+- Não faça commit, push nem merge: proponha a mudança e deixe a revisão para a pessoa.
+- Não crie nem mova tags.
+- Não acrescente dependências, frameworks nem etapas de build sem pedir.
+- Não grave segredos, tokens nem dados pessoais nos arquivos.
