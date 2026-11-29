@@ -35,8 +35,8 @@ footer {
   color: var(--muted);
 }
 
-#projetos ul,
-footer ul {
+footer ul,
+#projetos ul {
   padding: 0;
   list-style: none;
 }

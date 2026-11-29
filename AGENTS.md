@@ -10,6 +10,7 @@ O Portfólio Vivo da Lia Moraes: um site estático, em HTML e CSS, sem build e s
 
 - `site/`: o site publicado (`index.html` e `css/style.css`). É a única pasta que vai ao ar.
 - `docs/glossario.md`: o glossário do curso. Não é publicado.
+- `.devcontainer/`: o ambiente de desenvolvimento (Dev Container), o mesmo para pessoas e agentes.
 - `.github/`: os modelos de issue e de pull request, o `CODEOWNERS` e os workflows.
 - `CHANGELOG.md`: as mudanças de cada versão, no formato do Keep a Changelog.
 
@@ -17,7 +18,8 @@ O Portfólio Vivo da Lia Moraes: um site estático, em HTML e CSS, sem build e s
 
 - Abra `site/index.html` no navegador e confira os temas claro e escuro.
 - Use só caminhos relativos no HTML, como `css/style.css`: o site fica em `/portfolio-vivo/`.
-- Ainda não há testes nem lint.
+- Rode `npm run format` e `npm run lint` no Dev Container: o lint tem de passar sem avisos.
+- Ainda não há testes.
 
 ## Convenções
 

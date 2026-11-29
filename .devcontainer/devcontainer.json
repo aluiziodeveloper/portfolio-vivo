@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-vivo",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "npm ci",
+  "customizations": {
+    "vscode": {
+      "extensions": ["biomejs.biome", "GitHub.copilot-chat"]
+    }
+  }
+}

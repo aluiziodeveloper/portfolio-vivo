@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-vivo",
+  "private": true,
+  "scripts": {
+    "format": "biome format --write .",
+    "lint": "biome lint ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9"
+  }
+}
